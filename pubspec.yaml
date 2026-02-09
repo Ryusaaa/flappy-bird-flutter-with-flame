@@ -1,0 +1,41 @@
+name: flutter_client
+description: "Flappy Bird Game with Multiplayer"
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.7
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+  web_socket_channel: ^3.0.3
+  flame: ^1.35.0
+  flame_audio: ^2.10.6
+  audioplayers: ^6.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+    - assets/audio/
+    - assets/ka1.ttf
+    - assets/press-start-2p.regular.ttf
+
+  fonts:
+    - family: PixelFont
+      fonts:
+        - asset: assets/press-start-2p.regular.ttf
+    - family: FlappyFont
+      fonts:
+        - asset: assets/ka1.ttf
