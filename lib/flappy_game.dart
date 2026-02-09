@@ -45,8 +45,8 @@ class FlappyGame extends FlameGame with TapCallbacks, KeyboardEvents {
     // Initialize Audio Pools for lower latency
     wingSfx = await FlameAudio.createPool('sfx_wing.wav', maxPlayers: 4, minPlayers: 1);
     pointSfx = await FlameAudio.createPool('sfx_point.wav', maxPlayers: 4, minPlayers: 1);
-    hitSfx = await FlameAudio.createPool('sfx_hit.wav', maxPlayers: 1, minPlayers: 1);
-    dieSfx = await FlameAudio.createPool('sfx_die.wav', maxPlayers: 1, minPlayers: 1);
+    hitSfx = await FlameAudio.createPool('mi-bombo-duolingo.mp3', maxPlayers: 1, minPlayers: 1);
+    dieSfx = await FlameAudio.createPool('mi-bombo-duolingo.mp3', maxPlayers: 1, minPlayers: 1);
 
     // Add background first (lowest layer)
     background = ParallaxBackground();
@@ -161,7 +161,7 @@ class FlappyGame extends FlameGame with TapCallbacks, KeyboardEvents {
     
     gameState = GameState.gameOver;
     bird.isDead = true;
-    hitSfx?.start();
+    dieSfx?.start();
     onGameOver?.call();
   }
 
