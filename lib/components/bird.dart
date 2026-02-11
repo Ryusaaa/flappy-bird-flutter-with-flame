@@ -2,27 +2,43 @@ import 'dart:math';
 
 import 'package:flame/components.dart';
 
+enum BirdColor { blue, red, orange }
+
 class Bird extends SpriteAnimationComponent with HasGameReference {
   double velocityY = 0;
   final double gravity = 1200;
-  final double jumpForce = -350; // Tweaked jump force
+  final double jumpForce = -350;
   bool isDead = false;
-  
-  Bird() : super(size: Vector2(34, 24), anchor: Anchor.center);
+  final BirdColor birdColor;
+
+  Bird({required this.birdColor}) : super(size: Vector2(34, 24), anchor: Anchor.center);
 
   @override
   Future<void> onLoad() async {
-    final image = await game.images.load('bird.png');
-    // 2 frames, side by side. 17x12 each.
-    final sprites = [
-      Sprite(image, srcPosition: Vector2(0, 0), srcSize: Vector2(17, 12)),
-      Sprite(image, srcPosition: Vector2(17, 0), srcSize: Vector2(17, 12)),
-    ];
+    final colorPrefix = birdColor.toString().split('.').last;
     
-    animation = SpriteAnimation.spriteList(
-      sprites,
-      stepTime: 0.1,
-    );
+    // Load frames. Red only has 0 and 1. Others have 0, 1, 2.
+    final sprite0 = await game.loadSprite('bird_${colorPrefix}_0.png');
+    final sprite1 = await game.loadSprite('bird_${colorPrefix}_1.png');
+    
+    final List<Sprite> sprites = [sprite0, sprite1];
+    
+    if (birdColor != BirdColor.red) {
+       final sprite2 = await game.loadSprite('bird_${colorPrefix}_2.png');
+       sprites.add(sprite2);
+       // Cycle 0, 1, 2, 1 for smooth flap
+       animation = SpriteAnimation.spriteList(
+         [sprite0, sprite1, sprite2, sprite1],
+         stepTime: 0.1,
+       );
+    } else {
+       // Red bird only has 0 and 1.
+       // Cycle 0, 1, 0, 1 to maintain timing or just 0, 1
+       animation = SpriteAnimation.spriteList(
+         [sprite0, sprite1, sprite0, sprite1],
+         stepTime: 0.1,
+       );
+    }
     
     position = Vector2(game.size.x * 0.3, game.size.y / 2);
   }

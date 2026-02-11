@@ -19,6 +19,14 @@ class FlappyGame extends FlameGame with TapCallbacks, KeyboardEvents {
   late ParallaxBackground background;
   late Ground ground;
   final List<Pipe> pipes = [];
+  
+  final BirdColor birdColor;
+  final BackgroundTheme backgroundTheme;
+
+  FlappyGame({
+    required this.birdColor, 
+    required this.backgroundTheme
+  });
 
   int score = 0;
   GameState gameState = GameState.ready;
@@ -45,19 +53,22 @@ class FlappyGame extends FlameGame with TapCallbacks, KeyboardEvents {
     // Initialize Audio Pools for lower latency
     wingSfx = await FlameAudio.createPool('sfx_wing.wav', maxPlayers: 4, minPlayers: 1);
     pointSfx = await FlameAudio.createPool('sfx_point.wav', maxPlayers: 4, minPlayers: 1);
-    hitSfx = await FlameAudio.createPool('mi-bombo-duolingo.mp3', maxPlayers: 1, minPlayers: 1);
-    dieSfx = await FlameAudio.createPool('mi-bombo-duolingo.mp3', maxPlayers: 1, minPlayers: 1);
+    hitSfx = await FlameAudio.createPool('sfx_hit.wav', maxPlayers: 1, minPlayers: 1);
+    dieSfx = await FlameAudio.createPool('sfx_die.wav', maxPlayers: 1, minPlayers: 1);
 
     // Add background first (lowest layer)
-    background = ParallaxBackground();
+    background = ParallaxBackground(theme: backgroundTheme);
+    background.priority = -1;
     add(background);
 
     // Add ground (above pipes)
     ground = Ground();
+    ground.priority = 10;
     add(ground);
 
     // Add bird (top layer)
-    bird = Bird();
+    bird = Bird(birdColor: birdColor);
+    bird.priority = 20;
     add(bird);
   }
 
@@ -99,6 +110,7 @@ class FlappyGame extends FlameGame with TapCallbacks, KeyboardEvents {
       topHeight: topHeight,
       gapSize: pipeGap,
     );
+    pipe.priority = 5;
     
     add(pipe);
     pipes.add(pipe);
